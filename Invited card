@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Poolvilla party khaoyai - 25 ธค 2025</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Prompt & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cool: {
+                            900: '#2B4456',
+                            800: '#3D5E75',
+                            700: '#517891',
+                            600: '#5E839B',
+                            500: '#7BA1B7',
+                            400: '#9BBBD0',
+                            300: '#BDD4E3',
+                            200: '#DCE8EF',
+                            100: '#EEF5F9',
+                            50:  '#F8FBFD',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 5s ease-in-out infinite',
+                        'pop-in': 'popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                        'wiggle': 'wiggle 1.8s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.82) translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-2deg)' },
+                            '50%': { transform: 'rotate(2deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Bright, airy cool-tone winter sky gradient */
+        body {
+            background: linear-gradient(135deg, #6890A8 0%, #86ACC2 50%, #A9C7D9 100%);
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Card glass/slate backdrop - bright & clean */
+        .invitation-card {
+            background: linear-gradient(180deg, #6B92AA 0%, #587D95 100%);
+            box-shadow: 0 24px 48px -12px rgba(32, 54, 70, 0.38), inset 0 1px 1.5px rgba(255, 255, 255, 0.35);
+        }
+
+        /* Page Transition States */
+        .page-section {
+            transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(16px) scale(0.98);
+        }
+
+        .page-section.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            z-index: 10;
+        }
+
+        .page-section.exit-left {
+            opacity: 0;
+            transform: translateY(-16px) scale(0.98);
+            pointer-events: none;
+        }
+
+        /* Dynamic Word-by-Word Pop-in Animation (Page 4) */
+        .word-token {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(14px) scale(0.85);
+            filter: blur(3px);
+            transition: all 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-right: 0.28em;
+        }
+
+        .word-token.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* Ambient Falling Snowflakes & Cute Gift Boxes */
+        .falling-particle {
+            position: fixed;
+            top: -30px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-30px) translateX(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(50vh) translateX(16px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(106vh) translateX(-12px) rotate(360deg);
+            }
+        }
+
+        /* Shake animation for empty input validation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Spinning Color Wheel Smooth Transition */
+        #color-wheel-disc {
+            transition: transform 2.6s cubic-bezier(0.15, 0.85, 0.25, 1);
+            background: conic-gradient(
+                #F26B6B 0deg 45deg,
+                #56B881 45deg 90deg,
+                #F7C948 90deg 135deg,
+                #5BA8E6 135deg 180deg,
+                #F48FB1 180deg 225deg,
+                #9F7AEA 225deg 270deg,
+                #F6994E 270deg 315deg,
+                #F8FAFC 315deg 360deg
+            );
+        }
+
+        /* Hide scrollbars cleanly */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6 text-white font-sans antialiased">
+
+    <!-- Ambient Falling Snow & Gift Boxes Container -->
+    <div id="particle-container" aria-hidden="true"></div>
+
+    <!-- Main Mobile-First Card Wrapper -->
+    <main class="relative w-full max-w-[400px] h-[91dvh] max-h-[780px] min-h-[600px] invitation-card rounded-[36px] border border-white/30 overflow-hidden z-10 flex flex-col">
+        
+        <!-- Top Minimal Story-Style Progress Bar & Navigation -->
+        <header class="relative z-20 px-6 pt-5 pb-2 flex items-center justify-between">
+            <!-- Back button (hidden on page 1) -->
+            <button id="btn-back" onclick="prevPage()" aria-label="ย้อนกลับ" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-all opacity-0 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <!-- 5-Step Progress Bars -->
+            <div class="flex-1 mx-3 flex gap-1.5" id="progress-bars">
+                <div class="h-1 flex-1 rounded-full bg-white transition-all duration-300" data-step="1"></div>
+                <div class="h-1 flex-1 rounded-full bg-white/30 transition-all duration-300" data-step="2"></div>
+                <div class="h-1 flex-1 rounded-full bg-white/30 transition-all duration-300" data-step="3"></div>
+                <div class="h-1 flex-1 rounded-full bg-white/30 transition-all duration-300" data-step="4"></div>
+                <div class="h-1 flex-1 rounded-full bg-white/30 transition-all duration-300" data-step="5"></div>
+            </div>
+
+            <!-- Page Counter Pill -->
+            <span id="page-indicator" class="text-[11px] font-medium tracking-wider text-white bg-white/15 px-2.5 py-0.5 rounded-full">
+                1/5
+            </span>
+        </header>
+
+        <!-- Pages Container -->
+        <div class="relative flex-1 w-full h-full overflow-hidden">
+
+            <!-- ========================================== -->
+            <!-- PAGE 1: COVER (Poolvilla party khaoyai)    -->
+            <!-- ========================================== -->
+            <section id="page-1" class="page-section active">
+                <!-- Top Title Section -->
+                <div class="px-6 pt-5 text-center z-10">
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs tracking-widest uppercase mb-3 shadow-sm">
+                        <span>❄️</span>
+                        <span>Winter Escape</span>
+                        <span>🎁</span>
+                    </div>
+                    <h1 class="text-[28px] sm:text-[31px] font-bold tracking-tight leading-tight text-white drop-shadow-sm">
+                        Poolvilla party<br>khaoyai 🏔️✨
+                    </h1>
+                    <p class="mt-2.5 text-base sm:text-lg font-medium text-cool-100 tracking-wide">
+                        วันที่ 25 ธค 2025 🎄
+                    </p>
+                </div>
+
+                <!-- Minimalist Cool-Tone Vector Illustration (Mountains, Villa, Pool, Christmas Tree & Cute Santa) -->
+                <div class="relative w-full mt-auto flex flex-col items-center">
+                    <svg class="w-full h-auto block" viewBox="0 0 400 315" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Subtle Snowflakes in Sky -->
+                        <circle cx="58" cy="36" r="2.5" fill="white" fill-opacity="0.55"/>
+                        <circle cx="338" cy="28" r="3" fill="white" fill-opacity="0.6"/>
+                        <circle cx="294" cy="64" r="2" fill="white" fill-opacity="0.45"/>
+                        <circle cx="122" cy="22" r="2" fill="white" fill-opacity="0.4"/>
+
+                        <!-- Snowy Mountains -->
+                        <path d="M-20 208L85 84L185 208H-20Z" fill="#8BB0C6"/>
+                        <path d="M85 84L56 119L74 127L85 116L97 127L114 119L85 84Z" fill="#F4F9FC"/>
+                        
+                        <path d="M140 208L265 62L395 208H140Z" fill="#7DA3BA"/>
+                        <path d="M265 62L228 105L249 113L265 100L282 114L303 105L265 62Z" fill="#FFFFFF"/>
+
+                        <path d="M260 208L355 112L430 208H260Z" fill="#96B9CE"/>
+                        <path d="M355 112L331 136L345 141L355 133L367 141L379 136L355 112Z" fill="#F4F9FC"/>
+
+                        <!-- Snowy Ground Base -->
+                        <path d="M0 196C110 184 280 186 400 200V315H0V196Z" fill="#F2F8FC"/>
+                        <path d="M0 210C130 200 260 203 400 214V315H0V210Z" fill="#FFFFFF"/>
+
+                        <!-- Minimal Modern Poolvilla -->
+                        <g transform="translate(26, 130)">
+                            <!-- Upper Floor -->
+                            <rect x="26" y="0" width="94" height="38" rx="3" fill="#DCE8EF" stroke="#517891" stroke-width="1.8"/>
+                            <!-- Upper Glass Window -->
+                            <rect x="34" y="7" width="46" height="24" rx="1.5" fill="#A6C5D8" stroke="#517891" stroke-width="1.4"/>
+                            <line x1="57" y1="7" x2="57" y2="31" stroke="#517891" stroke-width="1.2"/>
+                            <!-- Balcony Railing -->
+                            <rect x="84" y="21" width="30" height="17" fill="#F4F9FC" stroke="#517891" stroke-width="1.4"/>
+                            
+                            <!-- Lower Floor -->
+                            <rect x="10" y="38" width="132" height="42" rx="3" fill="#FFFFFF" stroke="#517891" stroke-width="1.8"/>
+                            <!-- Lower Glass Doors -->
+                            <rect x="22" y="47" width="64" height="33" rx="1.5" fill="#BDD4E3" stroke="#517891" stroke-width="1.4"/>
+                            <line x1="43" y1="47" x2="43" y2="80" stroke="#517891" stroke-width="1.2"/>
+                            <line x1="64" y1="47" x2="64" y2="80" stroke="#517891" stroke-width="1.2"/>
+                            <!-- Minimal Door -->
+                            <rect x="102" y="50" width="23" height="30" rx="1.5" fill="#DCE8EF" stroke="#517891" stroke-width="1.4"/>
+                        </g>
+
+                        <!-- Minimal Sparkling Swimming Pool -->
+                        <g transform="translate(32, 218)">
+                            <!-- Pool Deck -->
+                            <polygon points="14,0 156,0 142,38 0,38" fill="#DCE8EF" stroke="#5E839B" stroke-width="1.6"/>
+                            <!-- Bright Cool Water -->
+                            <polygon points="19,5 148,5 137,33 8,33" fill="#89B9D4"/>
+                            <!-- Water Sparkle & Ripples -->
+                            <line x1="30" y1="14" x2="68" y2="14" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85"/>
+                            <line x1="84" y1="22" x2="122" y2="22" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85"/>
+                            <circle cx="128" cy="12" r="1.5" fill="#FFFFFF"/>
+                        </g>
+
+                        <!-- Cute Minimalist Santa Claus Waving -->
+                        <g transform="translate(198, 162)">
+                            <!-- Boots -->
+                            <rect x="14" y="45" width="7" height="6" rx="2" fill="#2B4456"/>
+                            <rect x="25" y="45" width="7" height="6" rx="2" fill="#2B4456"/>
+                            <!-- Red Coat Body -->
+                            <path d="M11 26C11 21 16 18 23 18C30 18 35 21 35 26L37 45H9L11 26Z" fill="#E05A5A"/>
+                            <!-- White Coat Trim & Belt -->
+                            <rect x="9" y="42" width="28" height="4" rx="2" fill="#FFFFFF"/>
+                            <rect x="11" y="34" width="24" height="3.5" fill="#2B4456"/>
+                            <rect x="20.5" y="33.5" width="5" height="4.5" rx="1" fill="#F7C948"/>
+                            <!-- Waving Left Arm -->
+                            <path d="M11 25L3 16" stroke="#E05A5A" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="3" cy="15" r="3" fill="#FFFFFF"/>
+                            <!-- Right Arm -->
+                            <path d="M35 25L41 33" stroke="#E05A5A" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="41" cy="34" r="3" fill="#FFFFFF"/>
+                            <!-- Face -->
+                            <circle cx="23" cy="13" r="7.5" fill="#FDE2D2"/>
+                            <!-- Cute Fluffy Beard -->
+                            <path d="M15.5 14C15.5 19.5 19 23 23 23C27 23 30.5 19.5 30.5 14C28.5 15.5 25.5 16 23 16C20.5 16 17.5 15.5 15.5 14Z" fill="#FFFFFF"/>
+                            <!-- Eyes & Rosy Cheeks -->
+                            <circle cx="20.5" cy="11.5" r="1" fill="#2B4456"/>
+                            <circle cx="25.5" cy="11.5" r="1" fill="#2B4456"/>
+                            <circle cx="18.5" cy="13" r="1.3" fill="#F48FB1" fill-opacity="0.7"/>
+                            <circle cx="27.5" cy="13" r="1.3" fill="#F48FB1" fill-opacity="0.7"/>
+                            <!-- Santa Hat -->
+                            <path d="M15 9C16 3 21 0 26 1C30 2 33 6 33 9H15Z" fill="#E05A5A"/>
+                            <rect x="14.5" y="7.5" width="17" height="3.5" rx="1.75" fill="#FFFFFF"/>
+                            <circle cx="33.5" cy="8.5" r="2.5" fill="#FFFFFF"/>
+                        </g>
+
+                        <!-- Minimal Gift Box next to Tree -->
+                        <g transform="translate(248, 198)">
+                            <rect x="0" y="4" width="18" height="15" rx="2" fill="#F7C948" stroke="#517891" stroke-width="1.2"/>
+                            <rect x="7.5" y="4" width="3" height="15" fill="#E05A5A"/>
+                            <rect x="0" y="10" width="18" height="3" fill="#E05A5A"/>
+                            <path d="M9 4C6 0 3 2 6 4H9ZM9 4C12 0 15 2 12 4H9Z" stroke="#E05A5A" stroke-width="1.3"/>
+                        </g>
+
+                        <!-- Minimal Christmas Pine Trees (Right Side) -->
+                        <g transform="translate(274, 102)">
+                            <rect x="33" y="96" width="10" height="16" rx="1.5" fill="#5B6E7E"/>
+                            <!-- Tree Layers -->
+                            <path d="M38 12L14 48H62L38 12Z" fill="#518274"/>
+                            <path d="M38 34L8 74H68L38 34Z" fill="#437063"/>
+                            <path d="M38 56L2 98H74L38 56Z" fill="#376054"/>
+                            <!-- Minimalist Ornaments -->
+                            <circle cx="38" cy="10" r="4" fill="#F7C948"/>
+                            <circle cx="31" cy="38" r="2.8" fill="#E05A5A"/>
+                            <circle cx="46" cy="44" r="2.5" fill="#FFFFFF"/>
+                            <circle cx="26" cy="64" r="3" fill="#F7C948"/>
+                            <circle cx="48" cy="68" r="3" fill="#E05A5A"/>
+                            <circle cx="36" cy="84" r="3.2" fill="#FFFFFF"/>
+                            <circle cx="54" cy="88" r="2.8" fill="#F7C948"/>
+                            <circle cx="20" cy="88" r="2.5" fill="#E05A5A"/>
+                        </g>
+                    </svg>
+
+                    <!-- Bottom CTA Button overlay on snow -->
+                    <div class="w-full bg-white pb-7 pt-1 px-7 flex flex-col items-center">
+                        <button onclick="nextPage()" class="w-full py-3.5 px-6 rounded-2xl bg-cool-700 hover:bg-cool-800 active:scale-[0.98] text-white font-semibold text-sm tracking-wider uppercase shadow-lg shadow-cool-700/25 transition-all flex items-center justify-center gap-2">
+                            <span>TAP TO OPEN ✨ / เปิดการ์ดเชิญ</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PAGE 2: SIGN IN (ULTRA-MINIMALIST)         -->
+            <!-- ========================================== -->
+            <section id="page-2" class="page-section px-7 py-8">
+                <div class="my-auto flex flex-col items-center text-center w-full">
+                    <!-- Minimal Badge Icon -->
+                    <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center mb-6 shadow-inner animate-float">
+                        <span class="text-2xl">✍️</span>
+                    </div>
+
+                    <!-- Only the prompt asking for name/codename (no extra helper text) -->
+                    <h2 class="text-xl sm:text-2xl font-semibold text-white leading-relaxed">
+                        ลงชื่อ : บอกเป็นชื่อเล่น<br>หรือโค้ดเนมก็ได้ ❄️
+                    </h2>
+
+                    <!-- Input Form -->
+                    <form id="name-form" onsubmit="handleNameSubmit(event)" class="w-full mt-8 space-y-4">
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="guest-name-input" 
+                                maxlength="30"
+                                autocomplete="off"
+                                placeholder="พิมพ์ชื่อเล่น หรือ โค้ดเนม..." 
+                                class="w-full px-5 py-4 rounded-full bg-white/15 border border-white/40 focus:border-white focus:bg-white/25 text-center text-white placeholder-white/65 text-base font-medium outline-none transition-all shadow-inner"
+                            >
+                        </div>
+
+                        <button type="submit" class="w-44 mx-auto py-3.5 px-8 rounded-full bg-white hover:bg-cool-50 active:scale-[0.97] text-cool-800 font-semibold text-base shadow-lg shadow-cool-900/20 transition-all block">
+                            ยืนยัน ✨
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Minimal Footer Accent -->
+                <div class="text-center text-xs text-white/70">
+                    🎄
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PAGE 3: WELCOME & DRESS CODE               -->
+            <!-- ========================================== -->
+            <section id="page-3" class="page-section px-7 py-8">
+                <div class="my-auto flex flex-col items-center text-center w-full">
+                    <div class="w-full rounded-3xl bg-white/15 border border-white/25 p-6 sm:p-7 backdrop-blur-sm shadow-lg">
+                        <span class="inline-block text-xs uppercase tracking-[0.2em] text-cool-100 mb-3">
+                            ✨ Invitation ✨
+                        </span>
+
+                        <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug">
+                            Join the christmas party! 🎉
+                        </h2>
+
+                        <!-- Dynamic Guest Name Display -->
+                        <div class="mt-4 py-3 px-6 rounded-2xl bg-white/20 border border-white/30 inline-block max-w-full shadow-sm">
+                            <span class="text-[11px] uppercase tracking-wider text-cool-100 block mb-0.5">Welcome Guest</span>
+                            <p id="display-guest-name" class="text-xl sm:text-2xl font-bold text-white truncate">
+                                Guest
+                            </p>
+                        </div>
+
+                        <!-- Minimal Divider -->
+                        <div class="w-12 h-[1px] bg-white/30 mx-auto my-6"></div>
+
+                        <!-- Dress Code Section -->
+                        <div class="space-y-2">
+                            <p class="text-xs uppercase tracking-widest text-cool-100 font-medium">
+                                Dress code 👕✨
+                            </p>
+                            <p class="text-base sm:text-lg font-semibold text-white">
+                                red or green or santa clothes
+                            </p>
+                        </div>
+
+                        <!-- Minimal Christmas Icons Row -->
+                        <div class="mt-6 flex items-center justify-center gap-3.5 text-2xl">
+                            <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shadow-sm" title="Santa">🎅</span>
+                            <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shadow-sm" title="Red">🔴</span>
+                            <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shadow-sm" title="Green">🟢</span>
+                            <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shadow-sm" title="Christmas Tree">🎄</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Button -->
+                <div class="w-full pt-2">
+                    <button onclick="nextPage()" class="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-cool-50 active:scale-[0.98] text-cool-800 font-semibold text-base shadow-lg shadow-cool-900/20 transition-all flex items-center justify-center gap-2">
+                        <span>ไปหน้าถัดไป 👉</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PAGE 4: DYNAMIC WORD REVEAL & COLOR WHEEL  -->
+            <!-- ========================================== -->
+            <section id="page-4" class="page-section px-6 py-5 relative">
+                <!-- Dynamic Word-by-Word Container -->
+                <div class="my-auto flex flex-col items-center text-center w-full">
+                    <div id="dynamic-mission-text" class="text-lg sm:text-[21px] font-semibold text-white leading-relaxed px-1 min-h-[105px] flex flex-wrap justify-center items-center content-center">
+                        <!-- Words injected & animated via JS -->
+                    </div>
+
+                    <!-- Interactive Color Wheel Wrapper (Appeals after text finishes) -->
+                    <div id="wheel-stage-wrapper" class="w-full mt-3 opacity-0 translate-y-4 transition-all duration-500 pointer-events-none flex flex-col items-center">
+                        
+                        <!-- Spinning Wheel Container -->
+                        <div id="wheel-container" class="relative flex flex-col items-center">
+                            <!-- Top Pointer Triangle -->
+                            <div class="z-20 -mb-2.5 drop-shadow">
+                                <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 21L4 7h16l-8 14z"/>
+                                </svg>
+                            </div>
+
+                            <!-- Color Wheel Disc -->
+                            <div class="relative w-44 h-44 sm:w-48 sm:h-48 rounded-full p-1.5 bg-white/30 border-2 border-white shadow-xl">
+                                <div id="color-wheel-disc" class="w-full h-full rounded-full relative overflow-hidden"></div>
+                                <!-- Center Hub Button -->
+                                <button id="btn-spin-wheel" onclick="spinColorWheel()" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white text-cool-800 font-bold text-xs shadow-lg border-2 border-cool-200 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center">
+                                    กดสุ่ม
+                                </button>
+                            </div>
+
+                            <!-- Spin Action Button -->
+                            <button id="btn-spin-cta" onclick="spinColorWheel()" class="mt-4 px-6 py-2.5 rounded-full bg-white hover:bg-cool-50 active:scale-[0.97] text-cool-800 font-semibold text-sm shadow-lg transition-all flex items-center gap-1.5">
+                                <span>กดสุ่มสี 🎯</span>
+                            </button>
+                        </div>
+
+                        <!-- Prank Reveal Card (Hidden until wheel stops) -->
+                        <div id="prank-result-card" class="hidden w-full mt-2 rounded-3xl bg-white text-cool-900 p-5 shadow-2xl border-2 border-amber-300 animate-pop-in">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-100 text-2xl mb-2.5 animate-wiggle">
+                                🚨
+                            </div>
+                            <p class="text-base sm:text-lg font-bold text-cool-900 leading-snug">
+                                สีของคุณอยู่ในขั้นตอนตรวจสอบ<br>
+                                <span class="text-rose-600 text-lg sm:text-xl">ติดต่อครูจุ้ยด่วนๆ 🚨👀</span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Next Button (Enabled after wheel spins) -->
+                <div class="w-full pt-2">
+                    <button id="btn-page4-next" onclick="nextPage()" disabled class="w-full py-3.5 px-6 rounded-2xl bg-white/25 text-white/55 font-semibold text-base transition-all flex items-center justify-center gap-2 cursor-not-allowed">
+                        <span>ไปหน้าสุดท้าย 👉</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PAGE 5: TO BE CONTINUED, COUNTDOWN & SHARE -->
+            <!-- ========================================== -->
+            <section id="page-5" class="page-section px-5 py-5">
+                <div class="relative flex-1 w-full rounded-[28px] border border-white/30 p-1.5 flex flex-col">
+                    <div class="flex-1 w-full rounded-[22px] border border-white/20 px-4 py-5 flex flex-col items-center justify-between text-center bg-white/[0.06]">
+                        
+                        <!-- Top Title -->
+                        <div class="space-y-1">
+                            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-wide">
+                                ติดตามตอนต่อไป... ❄️✨
+                            </h2>
+                            <p class="text-xs text-cool-100 tracking-widest uppercase">
+                                Poolvilla party khaoyai • 25 ธค 2025
+                            </p>
+                        </div>
+
+                        <!-- Live Countdown Clock -->
+                        <div class="w-full my-2">
+                            <p id="countdown-label" class="text-[11px] uppercase tracking-widest text-cool-100 mb-2">
+                                ⏳ นับถอยหลังสู่วันปาร์ตี้
+                            </p>
+                            <div class="grid grid-cols-4 gap-2 w-full">
+                                <div class="rounded-2xl bg-white/15 border border-white/25 py-2.5 px-1 backdrop-blur-sm">
+                                    <span id="cd-days" class="block text-xl sm:text-2xl font-bold text-white tabular-nums">00</span>
+                                    <span class="text-[10px] text-cool-100 uppercase">วัน</span>
+                                </div>
+                                <div class="rounded-2xl bg-white/15 border border-white/25 py-2.5 px-1 backdrop-blur-sm">
+                                    <span id="cd-hours" class="block text-xl sm:text-2xl font-bold text-white tabular-nums">00</span>
+                                    <span class="text-[10px] text-cool-100 uppercase">ชม.</span>
+                                </div>
+                                <div class="rounded-2xl bg-white/15 border border-white/25 py-2.5 px-1 backdrop-blur-sm">
+                                    <span id="cd-mins" class="block text-xl sm:text-2xl font-bold text-white tabular-nums">00</span>
+                                    <span class="text-[10px] text-cool-100 uppercase">นาที</span>
+                                </div>
+                                <div class="rounded-2xl bg-white/15 border border-white/25 py-2.5 px-1 backdrop-blur-sm">
+                                    <span id="cd-secs" class="block text-xl sm:text-2xl font-bold text-amber-200 tabular-nums">00</span>
+                                    <span class="text-[10px] text-cool-100 uppercase">วินาที</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Compact Mission Summary Card -->
+                        <div id="summary-ticket" class="w-full rounded-2xl bg-white/15 border border-white/25 p-3.5 text-left space-y-2 shadow-sm">
+                            <div class="flex items-center justify-between border-b border-white/15 pb-1.5">
+                                <span class="text-xs text-cool-100">ผู้เข้าร่วม 🎅</span>
+                                <span id="summary-name" class="text-sm font-bold text-white truncate max-w-[170px]">-</span>
+                            </div>
+                            <div class="space-y-0.5">
+                                <span class="text-[11px] text-cool-100 block">ภารกิจ (6 ชิ้น) 🎁</span>
+                                <p class="text-xs sm:text-[13px] font-semibold text-amber-200 leading-snug">
+                                    สีของคุณอยู่ในขั้นตอนตรวจสอบ ติดต่อครูจุ้ยด่วนๆ 🚨👀
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Actions -->
+                        <div class="w-full space-y-2 pt-2">
+                            <button onclick="copyMissionSummary()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-cool-50 active:scale-[0.98] text-cool-800 font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                                <span id="copy-btn-text">คัดลอกข้อความส่งเข้ากลุ่ม 📋</span>
+                            </button>
+
+                            <button onclick="restartCard()" class="w-full py-2 px-4 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] text-cool-100 font-medium text-xs transition-all">
+                                เปิดดูการ์ดอีกครั้ง 🔄
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification (Custom Message Box - No alert()) -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-cool-900/95 text-white text-xs sm:text-sm font-medium shadow-xl border border-white/25 opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        คัดลอกแล้ว! ✅
+    </div>
+
+    <script>
+        // ==========================================
+        // STATE MANAGEMENT
+        // ==========================================
+        let currentPage = 1;
+        const totalPages = 5;
+        let guestName = '';
+        let hasSpunWheel = false;
+        let isSpinning = false;
+        let currentWheelRotation = 0;
+        let wordTimers = [];
+        let countdownInterval = null;
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            createSnowAndGifts();
+            updateNavigationUI();
+            startCountdownClock();
+        });
+
+        // Generate alternating falling snowflakes and cute minimalist gift boxes
+        function createSnowAndGifts() {
+            const container = document.getElementById('particle-container');
+            const snowChars = ['❄', '❅', '•'];
+            const giftChars = ['🎁', '🎀'];
+            const count = 24;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'falling-particle';
+                
+                // Alternate between snowflakes and cute gift boxes
+                const isGift = i % 3 === 0;
+                if (isGift) {
+                    el.textContent = giftChars[i % giftChars.length];
+                    el.style.fontSize = `${Math.random() * 6 + 13}px`;
+                    el.style.opacity = (Math.random() * 0.35 + 0.45).toFixed(2);
+                } else {
+                    el.textContent = snowChars[i % snowChars.length];
+                    el.style.color = 'rgba(255, 255, 255, 0.65)';
+                    el.style.fontSize = `${Math.random() * 10 + 9}px`;
+                    el.style.opacity = (Math.random() * 0.4 + 0.3).toFixed(2);
+                }
+
+                const left = Math.random() * 100;
+                const duration = Math.random() * 8 + 9;
+                const delay = Math.random() * -16;
+
+                el.style.left = `${left}vw`;
+                el.style.animationDuration = `${duration}s`;
+                el.style.animationDelay = `${delay}s`;
+
+                container.appendChild(el);
+            }
+        }
+
+        // ==========================================
+        // PAGE NAVIGATION LOGIC
+        // ==========================================
+        function goToPage(targetPage) {
+            if (targetPage < 1 || targetPage > totalPages || targetPage === currentPage) return;
+
+            const prevEl = document.getElementById(`page-${currentPage}`);
+            const nextEl = document.getElementById(`page-${targetPage}`);
+
+            if (targetPage > currentPage) {
+                prevEl.classList.remove('active');
+                prevEl.classList.add('exit-left');
+            } else {
+                prevEl.classList.remove('active', 'exit-left');
+            }
+
+            nextEl.classList.remove('exit-left');
+            void nextEl.offsetWidth;
+            nextEl.classList.add('active');
+
+            currentPage = targetPage;
+            updateNavigationUI();
+
+            // Page-specific actions
+            if (currentPage === 2) {
+                setTimeout(() => {
+                    document.getElementById('guest-name-input').focus();
+                }, 400);
+            } else if (currentPage === 3) {
+                document.getElementById('display-guest-name').textContent = guestName || 'Guest';
+            } else if (currentPage === 4) {
+                startPage4Sequence();
+            } else if (currentPage === 5) {
+                populateSummaryPage();
+            }
+        }
+
+        function nextPage() {
+            if (currentPage === 2) {
+                const inputVal = document.getElementById('guest-name-input').value.trim();
+                if (!inputVal) {
+                    triggerInputShake();
+                    return;
+                }
+                guestName = inputVal;
+            }
+            goToPage(currentPage + 1);
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        }
+
+        function restartCard() {
+            hasSpunWheel = false;
+            isSpinning = false;
+            goToPage(1);
+        }
+
+        function updateNavigationUI() {
+            document.getElementById('page-indicator').textContent = `${currentPage}/${totalPages}`;
+
+            const backBtn = document.getElementById('btn-back');
+            if (currentPage > 1) {
+                backBtn.classList.remove('opacity-0', 'pointer-events-none');
+                backBtn.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                backBtn.classList.add('opacity-0', 'pointer-events-none');
+                backBtn.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+
+            const bars = document.querySelectorAll('#progress-bars div');
+            bars.forEach((bar, idx) => {
+                if (idx + 1 <= currentPage) {
+                    bar.classList.remove('bg-white/30');
+                    bar.classList.add('bg-white');
+                } else {
+                    bar.classList.remove('bg-white');
+                    bar.classList.add('bg-white/30');
+                }
+            });
+        }
+
+        // ==========================================
+        // PAGE 2: NAME INPUT HANDLER
+        // ==========================================
+        function handleNameSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('guest-name-input');
+            const val = input.value.trim();
+
+            if (!val) {
+                triggerInputShake();
+                return;
+            }
+
+            guestName = val;
+            goToPage(3);
+        }
+
+        function triggerInputShake() {
+            const input = document.getElementById('guest-name-input');
+            input.classList.remove('animate-shake');
+            void input.offsetWidth;
+            input.classList.add('animate-shake');
+            input.focus();
+        }
+
+        // ==========================================
+        // PAGE 4: DYNAMIC WORD REVEAL & PRANK WHEEL
+        // ==========================================
+        function startPage4Sequence() {
+            wordTimers.forEach(t => clearTimeout(t));
+            wordTimers = [];
+
+            const container = document.getElementById('dynamic-mission-text');
+            const wheelStage = document.getElementById('wheel-stage-wrapper');
+            const wheelContainer = document.getElementById('wheel-container');
+            const prankCard = document.getElementById('prank-result-card');
+            const nextBtn = document.getElementById('btn-page4-next');
+            const spinCta = document.getElementById('btn-spin-cta');
+            const spinCenterBtn = document.getElementById('btn-spin-wheel');
+
+            // Reset states
+            container.innerHTML = '';
+            wheelStage.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            wheelContainer.classList.remove('hidden');
+            prankCard.classList.add('hidden');
+            spinCta.disabled = false;
+            spinCenterBtn.disabled = false;
+            spinCta.classList.remove('opacity-60');
+            hasSpunWheel = false;
+            isSpinning = false;
+
+            nextBtn.disabled = true;
+            nextBtn.className = 'w-full py-3.5 px-6 rounded-2xl bg-white/25 text-white/55 font-semibold text-base transition-all flex items-center justify-center gap-2 cursor-not-allowed';
+
+            // Word-by-word dynamic text
+            const words = [
+                'ภารกิจคุณคือ',
+                'ซื้อขนม',
+                'หรือสิ่งของ',
+                'ตามสีที่สุ่ม',
+                'จำนวน',
+                '6 ชิ้น',
+                'สีของคุณคือออ... 🎁'
+            ];
+
+            words.forEach((word, index) => {
+                const span = document.createElement('span');
+                span.className = 'word-token';
+                if (word === '6 ชิ้น') {
+                    span.classList.add('text-amber-200', 'underline', 'decoration-amber-200/60', 'underline-offset-4');
+                }
+                if (word.startsWith('สีของคุณคือออ')) {
+                    span.classList.add('w-full', 'mt-1.5', 'text-cool-50', 'font-bold');
+                }
+                span.textContent = word;
+                container.appendChild(span);
+
+                const timer = setTimeout(() => {
+                    span.classList.add('revealed');
+                }, 200 + (index * 340));
+                wordTimers.push(timer);
+            });
+
+            // Show the spinning wheel right after the last word pops in
+            const revealWheelDelay = 200 + (words.length * 340) + 220;
+            const wheelTimer = setTimeout(() => {
+                wheelStage.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, revealWheelDelay);
+            wordTimers.push(wheelTimer);
+        }
+
+        function spinColorWheel() {
+            if (isSpinning || hasSpunWheel) return;
+            isSpinning = true;
+
+            const disc = document.getElementById('color-wheel-disc');
+            const spinCta = document.getElementById('btn-spin-cta');
+            const spinCenterBtn = document.getElementById('btn-spin-wheel');
+            const wheelContainer = document.getElementById('wheel-container');
+            const prankCard = document.getElementById('prank-result-card');
+            const nextBtn = document.getElementById('btn-page4-next');
+
+            spinCta.disabled = true;
+            spinCenterBtn.disabled = true;
+            spinCta.classList.add('opacity-60');
+            spinCta.innerHTML = '<span>กำลังหมุนสุ่มสี... 🎡</span>';
+
+            // Spin 5 full rotations + random angle
+            const extraDegrees = Math.floor(Math.random() * 360);
+            currentWheelRotation += (360 * 6) + extraDegrees;
+            disc.style.transform = `rotate(${currentWheelRotation}deg)`;
+
+            // After wheel finishes spinning (2.65s), reveal the prank message
+            setTimeout(() => {
+                isSpinning = false;
+                hasSpunWheel = true;
+
+                // Hide wheel smoothly and pop in the prank alert card
+                wheelContainer.classList.add('hidden');
+                prankCard.classList.remove('hidden');
+
+                // Enable Next button
+                nextBtn.disabled = false;
+                nextBtn.className = 'w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-cool-50 active:scale-[0.98] text-cool-800 font-semibold text-base shadow-lg shadow-cool-900/20 transition-all flex items-center justify-center gap-2 cursor-pointer';
+            }, 2650);
+        }
+
+        // ==========================================
+        // PAGE 5: COUNTDOWN CLOCK & SUMMARY SHARE
+        // ==========================================
+        function startCountdownClock() {
+            // Target date: Dec 25, 2025. If already passed on current system clock, roll forward to next Dec 25 so clock ticks live.
+            const now = new Date();
+            let targetDate = new Date('2025-12-25T15:00:00+07:00');
+            if (targetDate.getTime() <= now.getTime()) {
+                const nextYear = now.getMonth() === 11 && now.getDate() > 25 ? now.getFullYear() + 1 : now.getFullYear();
+                targetDate = new Date(`${nextYear}-12-25T15:00:00+07:00`);
+            }
+
+            function updateTimer() {
+                const current = new Date().getTime();
+                const diff = Math.max(0, targetDate.getTime() - current);
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+            }
+
+            updateTimer();
+            if (countdownInterval) clearInterval(countdownInterval);
+            countdownInterval = setInterval(updateTimer, 1000);
+        }
+
+        function populateSummaryPage() {
+            document.getElementById('summary-name').textContent = guestName || 'Guest';
+        }
+
+        function copyMissionSummary() {
+            const shareText = `❄️ Poolvilla party khaoyai (วันที่ 25 ธค 2025) 🎄\n👤 ชื่อ/โค้ดเนม: ${guestName}\n🎯 ภารกิจ: ซื้อขนมหรือสิ่งของตามสีที่สุ่ม จำนวน 6 ชิ้น\n🚨 สถานะ: สีของคุณอยู่ในขั้นตอนตรวจสอบ ติดต่อครูจุ้ยด่วนๆ 👀\n👗 Dress code: red or green or santa clothes 🎅🔴🟢`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = shareText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอกแล้ว! ✅ ส่งเข้าแชทกลุ่มได้เลย');
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.textContent = 'คัดลอกแล้ว! ✅';
+                setTimeout(() => {
+                    btnText.textContent = 'คัดลอกข้อความส่งเข้ากลุ่ม 📋';
+                }, 2500);
+            } catch (err) {
+                showToast('กรุณาแคปหน้าจอส่งเข้ากลุ่มแทน 📸');
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
